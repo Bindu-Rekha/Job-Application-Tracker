@@ -1,14 +1,14 @@
-JobTrack – MERN Stack Job Application Tracker
+JobTrack – MERN Stack Job Application & Pipeline Tracker
 
-JobTrack is a full-stack web application built using the MERN stack (MongoDB, Express.js, React.js, Node.js) that helps job seekers organize, track, and manage their job applications in one centralized dashboard.
+JobTrack is a full-stack web application built using the MERN stack (MongoDB, Express.js, React.js, Node.js) that helps job seekers organize, track, and manage their job applications and interview pipeline in one centralized dashboard.
 
 Features & Functionality
 
 • Add Job Applications: Record company name, job role, application status (Applied, Interview, Selected, Rejected), and custom notes.
-• Real-Time Status Dashboard: Automatically calculates and displays total applications alongside counts for Applied, Interview, Selected, and Rejected statuses.
+• Real-Time Status Dashboard & Conversion Analytics: Automatically calculates total applications, status-wise counts, Interview Conversion Rate (%), and renders a visual Application Pipeline Breakdown progress bar.
+• Search & Status Filtering: Search applications instantly by company or role and filter by status tabs (All, Applied, Interview, Selected, Rejected).
+• Inline Status Updates: Change an application's status directly from the dashboard card via a live dropdown connected to the PUT API.
 • Persistent Storage: All job entries are stored in MongoDB Atlas with automatic timestamps (appliedDate, createdAt, updatedAt).
-• Delete & Refresh Controls: Remove outdated entries and refresh live data from the backend API.
-• Input Validation & Error Handling: Prevents empty submissions and handles invalid database requests gracefully.
 
 Technologies Used
 
@@ -20,8 +20,9 @@ Technologies Used
 Application Architecture
 
 The application follows a decoupled client–server REST architecture:
-Show Code
-• Data Flow: The React frontend (http://localhost:5173) sends HTTP requests (GET, POST, PUT, DELETE) to the Express REST API (http://localhost:5000/api/applications), which validates data via Mongoose and persists records in MongoDB Atlas.
+• Client (client/): React frontend running on http://localhost:5173 that manages UI state, search/filter logic, pipeline analytics, and HTTP calls.
+• Server (server/): Express REST API running on http://localhost:5000/api/applications handling GET, POST, PUT, and DELETE endpoints.
+• Database (MongoDB Atlas): Mongoose ODM (server/models/Application.js) enforces schema validation and persists records.
 
 Setup & Installation Instructions
 
@@ -34,7 +35,7 @@ Prerequisites
 1. Clone the Repository
 
 bash
-git clone <your-github-repository-url>
+git clone https://github.com/Bindu-Rekha/Job-Application-Tracker.git
 cd Job-Application-Tracker
 Use code with caution.
 
@@ -44,7 +45,7 @@ bash
 cd server
 npm install
 Use code with caution.
-Create a .env file inside the server/ directory and add:
+Create a .env file inside the server/ directory:
 env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
@@ -66,7 +67,7 @@ The server runs on http://localhost:5000.
 2. Start the Frontend Development Server (in a new terminal, from client/):bash
 npm run dev
 Use code with caution.
-Open the local URL shown in the terminal (typically http://localhost:5173).
+Open the local URL shown in the terminal (http://localhost:5173).
 
 Screenshots
 
@@ -76,7 +77,7 @@ JobTrack Dashboard
 
 Overall AI Development Experience with Code0
 
-Using the Frigga Cloud CodeZero (frigga.code0) extension inside VS Code streamlined code reviews, validation checks, and debugging across both the Express backend and React frontend. Having contextual AI feedback directly inside the editor helped catch subtle edge cases—such as Mongoose error handling and frontend response parsing order—while keeping full control over every code change.
+Using the Frigga Cloud CodeZero (frigga.code0) extension inside VS Code streamlined code reviews, validation checks, and debugging across both the Express backend and React frontend. Having contextual AI feedback directly inside the editor helped catch subtle edge cases—such as Mongoose error handling and frontend response parsing—while keeping full control over every code change.
 
 Specific Tasks Completed Using Code0 (frigga.code0)
 
@@ -95,12 +96,12 @@ Specific Tasks Completed Using Code0 (frigga.code0)
 
 3. React State Management & API Error Handling Review (client/src/App.jsx)
 
-• How Code0 Helped: Reviewed how App.jsx fetches applications, updates dashboard counts, and parses JSON responses, highlighting the importance of checking res.ok before calling res.json() and adding loading/error feedback states.
-• Independent Verification: Tested adding, refreshing, and deleting applications in the browser UI and verified state updates across page reloads.
+• How Code0 Helped: Reviewed how App.jsx fetches applications, updates dashboard counts, and parses JSON responses, highlighting the importance of checking res.ok before calling res.json() and adding error feedback states.
+• Independent Verification: Tested adding, filtering, updating status, and deleting applications in the browser UI and verified state updates across page reloads.
 • Outcome: Achieved a responsive dashboard UI that accurately reflects live MongoDB data.
 
 Known Limitations
 
 • Currently single-user without JWT authentication or role-based access control.
-• Inline editing of existing application notes/status in the UI is minimal compared to full modal editing.
-• Search and status-filter controls can be added in future iterations for larger application lists.
+• Inline editing of existing application notes in the UI is minimal compared to full modal editing.
+• Pagination can be added in future iterations for very large application lists.
